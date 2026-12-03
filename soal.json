@@ -1,0 +1,482 @@
+[
+  {
+    "id": 1,
+    "pertanyaan": "Bagian logistik toko ritel rintisan memiliki ribuan baris log penjualan harian yang hanya menumpuk dalam file Google Spreadsheet tanpa pernah dirangkum. Menjelang rapat penentuan stok bulan depan, manajer meminta tim admin menerapkan pendekatan Business Intelligence (BI) sederhana melalui rumus agregasi dan bagan grafik pada spreadsheet tersebut (tanpa memanfaatkan pivot table). Sasaran utama dari penerapan konsep Business Intelligence pada pengolahan catatan tersebut adalah ....",
+    "pilihan": {
+      "A": "mengunci hak akses seluruh staf gudang agar tidak bisa membuka riwayat keluar-masuk barang harian",
+      "B": "mengolah data transaksi mentah menjadi sajian visual serta wawasan strategis guna menunjang pengambilan keputusan",
+      "C": "menggantikan seluruh fungsi lembar kerja menjadi sistem basis data terdistribusi berbasis kecerdasan buatan",
+      "D": "menghapus seluruh log transaksi lama secara otomatis agar ukuran berkas spreadsheet menjadi lebih kecil",
+      "E": "melindungi berkas lembar kerja dari ancaman malware menggunakan sistem enkripsi kata sandi berlapis"
+    },
+    "kunci": "B"
+  },
+  {
+    "id": 2,
+    "pertanyaan": "Staf administrasi klinik mengolah rekapitulasi kunjungan pasien dari enam poli layanan pada Google Spreadsheet. Pada tabel kunjungan utama hanya tersedia kolom Kode_Poli (misalnya \"POL-02\"), sedangkan daftar nama poli lengkap beserta dokter penanggung jawabnya tersimpan di tabel referensi terpisah pada sheet berbeda. Supaya kolom Nama_Poli pada tabel kunjungan terisi otomatis berdasarkan kecocokan Kode_Poli tanpa diketik manual, rumus Google Spreadsheet yang paling sesuai digunakan adalah ....",
+    "pilihan": {
+      "A": "COUNTIF, untuk menghitung banyaknya kemunculan kode poli tertentu di seluruh baris tabel kunjungan",
+      "B": "SUMIFS, untuk menjumlahkan total biaya pemeriksaan berdasarkan kriteria poli dan jenis tindakan medis",
+      "C": "VLOOKUP, untuk menelusuri kode poli pada tabel referensi dan mengambil nama poli yang cocok secara vertikal",
+      "D": "PROPER, untuk menyeragamkan penggunaan huruf kapital pada setiap awal kata di kolom nama poli",
+      "E": "CONCATENATE, untuk menggabungkan teks kode poli dan tanggal periksa ke dalam satu sel baru"
+    },
+    "kunci": "C"
+  },
+  {
+    "id": 3,
+    "pertanyaan": "Tim manajemen kafe mencatat transaksi penjualan minuman pada Google Spreadsheet. Mereka mempunyai tabel acuan tambahan yang ditata secara menyamping (horizontal), di mana baris teratas berisi Kode_Member (\"REG\", \"SLV\", \"GLD\") dan baris kedua berisi Persen_Potongan bagi tiap tingkatan anggota. Supaya kolom Persen_Potongan pada tabel transaksi terisi otomatis berdasarkan pencocokan Kode_Member di baris pertama tabel acuan menyamping tersebut, fungsi Google Spreadsheet yang paling tepat dipakai adalah ....",
+    "pilihan": {
+      "A": "VLOOKUP, untuk menelusuri kode member secara menurun pada kolom pertama tabel acuan vertikal",
+      "B": "HLOOKUP, untuk menelusuri kode member secara mendatar pada baris pertama tabel acuan horizontal",
+      "C": "SUMIF, untuk menjumlahkan seluruh nominal belanja berdasarkan kriteria tingkatan member tertentu",
+      "D": "COUNTIF, untuk menghitung frekuensi kemunculan kode member pada seluruh tabel transaksi kafe",
+      "E": "PROPER, untuk menyeragamkan penulisan huruf kapital pada setiap awal kata kode member"
+    },
+    "kunci": "B"
+  },
+  {
+    "id": 4,
+    "pertanyaan": "Petugas gudang menginput kode nomor seri perangkat di Google Spreadsheet pada sel A2 dengan pola \"LPT-2026-042\", di mana \"LPT\" menandakan jenis perangkat, \"2026\" menandakan tahun pembelian, dan \"042\" menandakan nomor urut unit. Untuk memecah ketiga bagian kode tersebut ke tiga kolom terpisah memakai fungsi ekstraksi teks LEFT, MID, dan RIGHT, rangkaian rumus yang paling akurat untuk mengambil jenis perangkat, tahun pembelian, dan nomor urut secara berurutan adalah ....",
+    "pilihan": {
+      "A": "=RIGHT(A2; 3), =LEFT(A2; 4), dan =MID(A2; 10; 3)",
+      "B": "=LEFT(A2; 3), =MID(A2; 4; 4), dan =RIGHT(A2; 3)",
+      "C": "=LEFT(A2; 3), =MID(A2; 5; 4), dan =RIGHT(A2; 3)",
+      "D": "=MID(A2; 1; 3), =RIGHT(A2; 4), dan =LEFT(A2; 3)",
+      "E": "=LEFT(A2; 4), =MID(A2; 5; 5), dan =RIGHT(A2; 4)"
+    },
+    "kunci": "C"
+  },
+  {
+    "id": 5,
+    "pertanyaan": "Panitia seminar teknologi menghimpun nomor ponsel peserta melalui formulir online ke Google Spreadsheet. Di kolom No_HP (sel B2), banyak pendaftar menginput tanda hubung (-), spasi, serta tanda kurung sehingga penulisannya berantakan, contohnya \"0857-9876-5432\" atau \"(0857) 9876 5432\". Guna membersihkan seluruh karakter non-angka pada proses data cleaning agar hanya tersisa rangkaian digit angka murni (\"085798765432\"), rumus Google Spreadsheet yang paling tepat digunakan adalah ....",
+    "pilihan": {
+      "A": "=REGEXREPLACE(B2; \"[0-9]\"; \"\"), untuk menghapus seluruh digit angka dan menyisakan simbol tanda baca saja",
+      "B": "=REGEXREPLACE(B2; \"[^0-9]\"; \"\"), untuk mengubah seluruh karakter selain angka menjadi string kosong",
+      "C": "=REGEXEXTRACT(B2; \"[^0-9]\"), untuk mengekstrak satu simbol non-angka pertama yang muncul di dalam sel",
+      "D": "=REGEXMATCH(B2; \"[0-9]\"), untuk mengecek apakah sel nomor ponsel memuat karakter angka atau tidak",
+      "E": "=SUBSTITUTE(TRIM(B2); \" \"; \"-\"), untuk mengubah seluruh karakter spasi menjadi tanda hubung pada nomor ponsel"
+    },
+    "kunci": "B"
+  },
+  {
+    "id": 6,
+    "pertanyaan": "Ketika mengecek daftar peserta pelatihan kerja di Google Spreadsheet, seorang admin mendapati informasi nama lengkap dan kota domisili menyatu di dalam sel B2 dengan pembatas tanda koma, contohnya \"Rina Wijaya,Bandung\". Untuk memisahkan nama lengkap dan kota domisili tersebut ke dua kolom terpisah secara otomatis berdasarkan pemisah koma pada tahap data cleaning, rumus Google Spreadsheet yang paling tepat dituliskan pada sel C2 adalah ....",
+    "pilihan": {
+      "A": "=JOIN(\",\"; B2; C2), untuk menyatukan isi teks dari dua sel berbeda menjadi satu sel berpemisah koma",
+      "B": "=TRIM(B2; \",\"), untuk menghilangkan tanda koma beserta spasi berlebih yang ada di dalam sel",
+      "C": "=SPLIT(B2; \",\"), untuk membagi teks di dalam satu sel ke beberapa kolom berdasarkan pembatas koma",
+      "D": "=LEFT(B2; \",\"), untuk mengambil seluruh deretan karakter yang berada di sisi kiri tanda koma",
+      "E": "=SUBSTITUTE(B2; \",\"; \" \"), untuk mengganti simbol koma di dalam sel menjadi karakter spasi"
+    },
+    "kunci": "C"
+  },
+  {
+    "id": 7,
+    "pertanyaan": "Pada kolom Instansi di lembar kerja Google Spreadsheet pendataan peserta workshop jaringan, panitia mendapati banyak peserta menulis singkatan \"SMKN 2 Cimahi\" pada sel B2. Supaya penulisan nama instansi konsisten pada tahap data cleaning, panitia hendak mengubah kata \"SMKN\" menjadi \"SMK Negeri\" agar terbaca \"SMK Negeri 2 Cimahi\". Rumus Google Spreadsheet yang paling tepat dituliskan pada sel C2 adalah ....",
+    "pilihan": {
+      "A": "=TRIM(B2; \"SMKN\"; \"SMK Negeri\"), untuk membuang spasi berlebih di bagian awal dan akhir teks dalam sel",
+      "B": "=SUBSTITUTE(B2; \"SMKN\"; \"SMK Negeri\"), untuk menggantikan potongan teks tertentu dengan teks baru di dalam sel",
+      "C": "=SPLIT(B2; \"SMKN\"; \"SMK Negeri\"), untuk memecah teks di dalam satu sel menjadi beberapa kolom terpisah",
+      "D": "=JOIN(\" \"; B2; \"SMK Negeri\"), untuk menggabungkan beberapa string dari sel berbeda menjadi satu sel",
+      "E": "=PROPER(B2; \"SMKN\"; \"SMK Negeri\"), untuk mengubah huruf awal setiap kata menjadi huruf kapital"
+    },
+    "kunci": "B"
+  },
+  {
+    "id": 8,
+    "pertanyaan": "Instruktur kursus pemrograman merekapitulasi skor akhir ujian peserta pada Google Spreadsheet, dengan skor akhir berada di sel C2. Berdasarkan standar kelulusan lembaga, peserta dinyatakan \"Kompeten\" jika meraih skor sekurang-kurangnya 75, sedangkan jika kurang dari 75 dinyatakan \"Mengulang\". Rumus fungsi logika IF yang paling akurat dituliskan pada sel D2 guna menampilkan predikat kelulusan peserta secara otomatis adalah ....",
+    "pilihan": {
+      "A": "=IF(C2 < 75; \"Kompeten\"; \"Mengulang\"), karena memeriksa apakah skor pada sel C2 lebih rendah dari batas 75",
+      "B": "=IF(C2 = 75; \"Kompeten\"; \"Mengulang\"), karena memeriksa apakah skor pada sel C2 sama persis dengan angka 75",
+      "C": "=IF(C2 >= 75; \"Kompeten\"; \"Mengulang\"), karena memeriksa apakah skor pada sel C2 lebih besar atau sama dengan 75",
+      "D": "=IF(C2 > 75; \"Mengulang\"; \"Kompeten\"), karena memeriksa apakah skor pada sel C2 melebihi angka 75 untuk mengulang",
+      "E": "=IF(C2 <= 75; \"Kompeten\"; \"Mengulang\"), karena memeriksa apakah skor pada sel C2 lebih kecil atau sama dengan 75"
+    },
+    "kunci": "C"
+  },
+  {
+    "id": 9,
+    "pertanyaan": "Seorang mahasiswa teknik informatika tengah mengonfigurasi mesin virtual baru di VirtualBox pada laptop pribadi yang dibekali RAM fisik 8 GB dan prosesor 4 core. Saat menyesuaikan alokasi memori (Base Memory) serta jumlah inti prosesor (Processor) pada jendela pengaturan sistem, dosen berpesan agar indikator penggeser (slider) tetap berada di zona hijau dan tidak melewati zona merah. Pertimbangan utama mengapa alokasi CPU dan RAM tersebut tidak boleh memasuki area merah adalah ....",
+    "pilihan": {
+      "A": "supaya berkas cakram keras virtual (virtual hard disk) tidak terhapus otomatis oleh aplikasi VirtualBox",
+      "B": "supaya adaptor Wi-Fi fisik pada laptop tidak terputus dari internet saat mesin virtual diaktifkan",
+      "C": "supaya sistem operasi utama (host OS) tetap mempunyai cadangan sumber daya yang memadai agar berjalan lancar tanpa hang",
+      "D": "supaya proses pemasangan sistem operasi tamu (guest OS) tidak ditolak otomatis oleh penyedia layanan cloud",
+      "E": "supaya partisi penyimpanan utama pada komputer induk tidak terformat ulang secara otomatis saat VM dijalankan"
+    },
+    "kunci": "C"
+  },
+  {
+    "id": 10,
+    "pertanyaan": "Dalam pemanfaatan teknologi komputasi awan (Cloud Computing), sebuah perusahaan rintisan memakai dua layanan yang berbeda karakteristiknya. Pertama, tim infrastruktur menyewa server virtual kosong di cloud untuk memasang sistem operasi dan konfigurasi layanan sendiri (mirip pengelolaan VM pada VirtualBox). Kedua, staf keuangan langsung memakai aplikasi Google Spreadsheet lewat browser untuk menyusun laporan tanpa perlu memikirkan server ataupun instalasi perangkat lunak. Merujuk skenario tersebut, definisi yang paling akurat mengenai IaaS (Infrastructure as a Service) dan SaaS (Software as a Service) adalah ....",
+    "pilihan": {
+      "A": "IaaS adalah layanan penyewaan infrastruktur komputasi virtual seperti server dan media simpan, sedangkan SaaS adalah layanan aplikasi siap pakai yang diakses lewat internet",
+      "B": "IaaS adalah layanan aplikasi perkantoran siap pakai melalui peramban web, sedangkan SaaS adalah layanan pengiriman perangkat keras fisik server ke kantor pengguna",
+      "C": "IaaS adalah layanan khusus untuk berbagi file lokal antarkomputer kantor, sedangkan SaaS adalah layanan untuk membuat terowongan VPN sementara",
+      "D": "IaaS adalah layanan penyimpanan berkas secara offline tanpa sambungan internet, sedangkan SaaS adalah layanan yang mewajibkan pengguna merakit server sendiri",
+      "E": "IaaS adalah layanan penyediaan sistem operasi tunggal tanpa akses jaringan, sedangkan SaaS adalah layanan perawatan kabel LAN di ruang server"
+    },
+    "kunci": "A"
+  },
+  {
+    "id": 11,
+    "pertanyaan": "Sebuah klinik kesehatan sedang membangun sistem informasi baru. Manajemen mengharuskan database rekam medis pasien tetap tersimpan di server fisik internal klinik demi menjaga kerahasiaan data, namun portal jadwal praktik dokter yang berjalan di server lokal tersebut perlu diakses pasien dari luar menggunakan alamat subdomain tetap tanpa harus menyewa Virtual Private Server (VPS) cloud berbiaya tinggi. Penggunaan layanan tunneling Pagekite pada kasus ini dinilai lebih sesuai dibandingkan migrasi total ke Public Cloud karena ....",
+    "pilihan": {
+      "A": "Pagekite menggantikan peran sistem operasi server sehingga klinik tidak lagi memerlukan komputer fisik untuk menyimpan data",
+      "B": "Pagekite menyalin seluruh basis data rekam medis ke penyimpanan awan publik secara gratis tanpa batasan ruang",
+      "C": "Pagekite membuka jalur akses publik terenkripsi menuju server lokal sehingga data sensitif tetap berada di bawah kendali internal klinik",
+      "D": "Pagekite mendongkrak kecepatan prosesor server fisik hingga sepuluh kali lipat tanpa membutuhkan listrik maupun internet",
+      "E": "Pagekite secara otomatis menonaktifkan seluruh kebutuhan login kata sandi pada portal jadwal praktik dokter"
+    },
+    "kunci": "C"
+  },
+  {
+    "id": 12,
+    "pertanyaan": "Dalam uji coba proyek sistem informasi desa, tim A memanfaatkan Ngrok versi gratis untuk mendemonstrasikan aplikasi dari laptop lokal mereka, sedangkan tim B memakai Pagekite. Setiap kali laptop dimatikan dan layanan dijalankan ulang keesokan harinya, tim A wajib mengirimkan tautan baru kepada penguji karena domain URL yang terbentuk selalu berubah acak, sementara tim B tetap memakai alamat tautan yang persis sama. Nilai lebih utama penggunaan layanan Pagekite dibandingkan Ngrok versi gratis merujuk situasi tersebut adalah ....",
+    "pilihan": {
+      "A": "Pagekite sanggup meningkatkan performa prosesor komputer lokal secara otomatis tanpa memerlukan koneksi internet yang stabil",
+      "B": "Pagekite menyediakan alamat subdomain permanen sehingga pengembang tidak perlu membagikan ulang tautan baru tiap kali layanan di-restart",
+      "C": "Pagekite memindahkan seluruh file proyek ke server awan permanen sehingga komputer lokal sebagai host boleh dimatikan total",
+      "D": "Pagekite membatasi akses aplikasi hanya bagi perangkat yang tersambung pada jaringan Wi-Fi lokal yang sama tanpa internet",
+      "E": "Pagekite menggantikan fungsi sistem operasi server sehingga aplikasi web tetap berjalan tanpa mengaktifkan web server lokal"
+    },
+    "kunci": "B"
+  },
+  {
+    "id": 13,
+    "pertanyaan": "Mahasiswa praktik jaringan komputer sedang mengonfigurasi adaptor jaringan pada mesin virtual di VirtualBox. Dosen menerangkan bahwa pemilihan antara mode NAT (Network Address Translation) dan mode Bridged Adapter akan menentukan cara mesin virtual berkomunikasi dengan internet maupun perangkat lain dalam satu ruangan. Perbedaan mendasar mekanisme kerja kedua mode jaringan tersebut pada VirtualBox adalah ....",
+    "pilihan": {
+      "A": "mode NAT hanya bisa dipakai untuk transfer file offline tanpa internet, sedangkan mode Bridged Adapter khusus dipakai untuk memblokir jaringan lokal",
+      "B": "mode NAT membuat mesin virtual berbagi koneksi internet menumpang IP komputer induk, sedangkan mode Bridged Adapter memberi IP mandiri satu segmen dengan router lokal",
+      "C": "mode NAT mengharuskan pengguna memasang kartu LAN tambahan di komputer induk, sedangkan mode Bridged Adapter mematikan seluruh koneksi Wi-Fi komputer induk",
+      "D": "mode NAT hanya berjalan pada sistem operasi tamu Windows saja, sedangkan mode Bridged Adapter hanya mendukung sistem operasi berbasis Linux",
+      "E": "mode NAT menggandakan kecepatan unduh mesin virtual hingga dua kali lipat, sedangkan mode Bridged Adapter membatasi alokasi RAM mesin virtual"
+    },
+    "kunci": "B"
+  },
+  {
+    "id": 14,
+    "pertanyaan": "Seorang administrator jaringan merancang server aplikasi ujian berbasis Linux memakai VirtualBox pada komputer server utama. Ketika membuat mesin virtual tersebut, VirtualBox menciptakan sebuah berkas penyimpanan virtual berekstensi .vdi atau .vhd. Suatu hari, komponen motherboard komputer server utama mengalami kerusakan sehingga layanan harus segera dipindahkan ke unit komputer cadangan. Peran krusial berkas .vdi atau .vhd dalam mempermudah proses migrasi perangkat tersebut adalah ....",
+    "pilihan": {
+      "A": "mengatur pembagian alamat IP otomatis antara mode NAT dan Bridged Adapter saat mesin virtual terhubung ke router baru",
+      "B": "meneruskan port lokal mesin virtual ke alamat subdomain publik di internet secara otomatis tanpa perangkat lunak tambahan",
+      "C": "menampung seluruh instalasi sistem operasi, konfigurasi, dan data mesin virtual sehingga dapat dipindahkan ke komputer lain tanpa instal ulang",
+      "D": "menambah kapasitas fisik RAM dan prosesor komputer cadangan agar pembagian sumber daya tidak menembus batas merah",
+      "E": "menyalin seluruh berkas ke fitur berbagi folder jaringan Windows secara otomatis setiap kali mesin virtual dimatikan"
+    },
+    "kunci": "C"
+  },
+  {
+    "id": 15,
+    "pertanyaan": "Dalam praktikum jaringan dan cloud di laboratorium, seorang peserta didik memasang paket web server XAMPP di dalam mesin virtual VirtualBox yang terhubung pada jaringan lokal untuk menjalankan aplikasi web inventaris alat. Aplikasi web tersebut kemudian bisa diakses langsung lewat browser dari komputer induk (host) lain di ruangan yang sama tanpa menginstal software tambahan. Peran utama instalasi XAMPP serta hubungannya dengan konsep SaaS (Software as a Service) pada skenario ini adalah ....",
+    "pilihan": {
+      "A": "menambah kapasitas memori RAM fisik komputer induk secara otomatis, yang mirip konsep SaaS karena pengguna harus merakit perangkat keras server sebelum membuka aplikasi",
+      "B": "menggantikan fungsi sistem operasi utama pada komputer laboratorium, yang mirip konsep SaaS karena tiap pengguna wajib menginstal ulang kode sumber aplikasi di komputernya",
+      "C": "menyediakan layanan web server untuk menampung dan menyajikan halaman web ke jaringan, yang mirip konsep SaaS karena pengguna cukup mengakses aplikasi siap pakai lewat browser",
+      "D": "memutus seluruh sambungan jaringan lokal agar situs tetap offline, yang mirip konsep SaaS karena perangkat lunak hanya bisa dijalankan memakai penyimpanan lokal",
+      "E": "membentuk terowongan URL publik acak tanpa alamat IP lokal, yang mirip konsep SaaS karena pengguna harus mengelola sistem operasi server saat membuka web"
+    },
+    "kunci": "C"
+  },
+  {
+    "id": 16,
+    "pertanyaan": "Pada sesi praktikum komputasi awan, peserta didik membuat mesin virtual baru di VirtualBox dengan mengatur sendiri jumlah inti CPU, kapasitas memori RAM, ukuran cakram virtual, serta menginstal sistem operasi dari nol sebelum memasang aplikasi. Instruktur menjelaskan bahwa pola pengelolaan sumber daya virtual secara mandiri ini sejalan dengan layanan Cloud Computing model IaaS (Infrastructure as a Service). Analogi yang paling tepat antara praktikum VirtualBox tersebut dengan layanan IaaS adalah ....",
+    "pilihan": {
+      "A": "pada layanan IaaS, pengguna langsung memakai aplikasi siap guna lewat peramban web tanpa perlu menginstal sistem operasi maupun mengatur kapasitas disk",
+      "B": "pada layanan IaaS, penyedia layanan menyediakan infrastruktur komputasi virtual (seperti CPU, RAM, dan penyimpanan), sedangkan pengguna leluasa mengelola sistem operasi serta aplikasinya sendiri",
+      "C": "pada layanan IaaS, pengguna diwajibkan merakit komponen perangkat keras fisik server di ruang data terlebih dahulu sebelum bisa tersambung ke internet",
+      "D": "pada layanan IaaS, seluruh konfigurasi jaringan dibatasi hanya untuk koneksi offline lokal sehingga mesin virtual tidak bisa diakses dari internet publik",
+      "E": "pada layanan IaaS, sistem secara otomatis menghapus sistem operasi beserta seluruh berkas di dalamnya setiap kali pengguna menutup jendela browser"
+    },
+    "kunci": "B"
+  },
+  {
+    "id": 17,
+    "pertanyaan": "Seorang pengembang pemula menginstal paket XAMPP di dalam mesin virtual (VirtualBox) guna membangun server kerja tim di jaringan lokal kantor. Melalui panel kontrol XAMPP, ia menjalankan layanan (service) FileZilla agar rekan timnya bisa mengunggah serta mengunduh file proyek web dari komputer klien ke folder penyimpanan mesin virtual lewat jaringan. Peran utama layanan FileZilla pada XAMPP dalam skenario ini adalah ....",
+    "pilihan": {
+      "A": "menyediakan layanan database server untuk mengelola seluruh tabel dan relasi basis data aplikasi web",
+      "B": "menyediakan layanan FTP server untuk memfasilitasi proses unggah (upload) dan unduh (download) berkas antarperangkat dalam jaringan",
+      "C": "bertindak sebagai web server yang menerjemahkan kode pemrograman agar halaman situs tampil di peramban",
+      "D": "mengatur pemberian alamat IP otomatis antara komputer induk (host) dan mesin virtual pada mode jaringan NAT",
+      "E": "membuat jalur terowongan (tunnel) menuju domain publik agar server lokal bisa diakses dari luar jaringan kantor"
+    },
+    "kunci": "B"
+  },
+  {
+    "id": 18,
+    "pertanyaan": "Seorang peserta didik menaruh file aplikasi web kasir (HTML dan PHP) ke dalam sebuah folder di mesin virtual VirtualBox, lalu langsung menjalankan Pagekite pada port 80 dengan ekspektasi aplikasi tersebut bisa langsung diakses publik sebagai layanan SaaS. Namun, saat pengguna membuka tautan subdomain Pagekite lewat browser dari luar jaringan, halaman web gagal terbuka dan muncul pesan galat layanan tidak tersedia karena ia belum menginstal web server (seperti Apache/XAMPP) di dalam mesin virtualnya. Penjelasan arsitektur teknis yang paling akurat mengenai mengapa web server wajib terpasang di dalam VirtualBox agar Pagekite dapat menyajikan aplikasi sebagai layanan SaaS adalah ....",
+    "pilihan": {
+      "A": "Pagekite hanya meneruskan lalu lintas jaringan ke port lokal, sehingga web server mutlak dibutuhkan untuk memproses permintaan HTTP, menjalankan logika aplikasi, dan menyajikan antarmuka siap pakai ke browser pengguna",
+      "B": "Pagekite tidak sanggup mengenali alamat IP mesin virtual di VirtualBox, sehingga web server diperlukan untuk menggantikan fungsi sistem operasi tamu sekaligus mengatur pembagian alokasi RAM",
+      "C": "konsep SaaS mengharuskan setiap pengguna akhir mengunduh kode sumber aplikasi lewat terowongan Pagekite, sehingga web server dibutuhkan untuk membungkus ulang file proyek menjadi arsip terenkripsi",
+      "D": "web server bertugas memutus koneksi internet pada komputer induk agar terowongan Pagekite dapat melayani permintaan pengguna secara offline tanpa bergantung pada jaringan lokal",
+      "E": "Pagekite secara otomatis memblokir seluruh permintaan masuk dari internet publik apabila file aplikasi web tidak disimpan di dalam folder khusus buatan web server berbayar"
+    },
+    "kunci": "A"
+  },
+  {
+    "id": 19,
+    "pertanyaan": "Dalam praktikum administrasi jaringan memakai VirtualBox, seorang peserta didik mengetikkan perintah ipconfig pada Command Prompt di sistem operasi tamu (guest OS) Windows. Saat adaptor jaringan disetel ke mode NAT, muncul alamat IPv4 10.0.2.15 dengan default gateway 10.0.2.2. Namun, ketika pengaturan adaptor diganti ke mode Bridged Adapter dan perintah ipconfig dijalankan kembali, alamat IPv4 berubah menjadi 192.168.1.48 yang satu segmen jaringan dengan komputer induk (host). Analisis arsitektur jaringan yang paling tepat menjelaskan mengapa hasil ipconfig menunjukkan segmen IP berbeda pada kedua mode tersebut adalah ....",
+    "pilihan": {
+      "A": "pada mode NAT, kartu jaringan virtual tidak tersambung ke sistem operasi tamu, sedangkan pada mode Bridged Adapter, VirtualBox menyalin paksa alamat IP dan MAC address komputer induk",
+      "B": "pada mode NAT, VirtualBox menjalankan layanan DHCP internal terisolasi yang membentuk sub-jaringan privat di balik komputer induk, sedangkan pada mode Bridged Adapter, lalu lintas mesin virtual dijembatani langsung ke kartu jaringan fisik sehingga memperoleh IP dari router lokal",
+      "C": "pada mode NAT, komputer induk meneruskan alamat IP publik ISP secara langsung ke mesin virtual, sedangkan pada mode Bridged Adapter, mesin virtual hanya mendapat alamat loopback lokal yang terputus dari internet",
+      "D": "pada mode NAT, perintah ipconfig membaca konfigurasi perangkat keras router utama ruangan, sedangkan pada mode Bridged Adapter, perintah tersebut hanya membaca pengaturan penyimpanan virtual",
+      "E": "pada mode NAT, protokol DHCP pada mesin virtual dimatikan otomatis oleh sistem keamanan, sedangkan pada mode Bridged Adapter, mesin virtual berubah peran menjadi server DHCP pusat bagi seluruh ruangan"
+    },
+    "kunci": "B"
+  },
+  {
+    "id": 20,
+    "pertanyaan": "Ketika memasang sistem operasi Windows pada mesin virtual VirtualBox untuk difungsikan sebagai server berbagi file (FTP Server), instruktur mewajibkan peserta didik membuat akun pengguna lengkap dengan username dan password serta melarang kolom kata sandi dibiarkan kosong. Saat uji coba transfer file dilakukan memakai layanan FTP Windows dari komputer klien, kredensial akun tersebut wajib diinput sebelum direktori server bisa diakses. Alasan mendasar pentingnya menetapkan username dan password pada mesin virtual Windows untuk layanan FTP tersebut adalah ....",
+    "pilihan": {
+      "A": "sebagai kredensial autentikasi masuk (login) dari komputer klien serta memenuhi kebijakan keamanan Windows yang memblokir akses jaringan bagi akun tanpa kata sandi",
+      "B": "untuk mempercepat pembagian alokasi kapasitas memori RAM dan prosesor pada pengaturan sistem VirtualBox agar tidak melewati zona merah",
+      "C": "agar alamat IP komputer virtual secara otomatis berpindah dari mode jaringan NAT menjadi mode Bridged Adapter tanpa perlu menyetel ulang adaptor",
+      "D": "untuk menghubungkan port lokal komputer virtual ke alamat subdomain publik di internet secara langsung tanpa memerlukan aplikasi terowongan",
+      "E": "agar berkas cakram keras virtual berekstensi .vdi dapat terhapus otomatis setiap kali mesin virtual Windows dimatikan oleh pengguna"
+    },
+    "kunci": "A"
+  },
+  {
+    "id": 21,
+    "pertanyaan": "Dalam sesi praktikum basis data SQL, seorang pengembang mula-mula membangun struktur tabel tbl_anggota beserta definisi kolomnya memakai perintah CREATE TABLE. Setelah tabel terbentuk, ia mulai menginput data profil anggota baru dengan perintah INSERT dan menampilkan kembali datanya memakai perintah SELECT. Perbedaan mendasar antara kelompok perintah DDL (Data Definition Language) dan DML (Data Manipulation Language) pada SQL berdasarkan aktivitas tersebut adalah ....",
+    "pilihan": {
+      "A": "DDL berfungsi menambah, mengubah, dan menghapus isi baris data di dalam tabel, sedangkan DML berfungsi membuat serta menghapus struktur tabel basis data",
+      "B": "DDL berfungsi mendefinisikan dan mengatur struktur objek basis data (seperti membuat atau menghapus tabel), sedangkan DML berfungsi mengelola isi data di dalam tabel",
+      "C": "DDL hanya dipakai untuk menampilkan seluruh isi data dari beberapa tabel sekaligus, sedangkan DML hanya dipakai untuk mengatur hak akses kata sandi pengguna server",
+      "D": "DDL berfungsi menghubungkan server basis data lokal ke jaringan internet publik, sedangkan DML berfungsi mengatur pembagian kapasitas cakram keras virtual",
+      "E": "DDL digunakan khusus untuk menghapus seluruh berkas sistem operasi pada komputer induk, sedangkan DML digunakan untuk merapikan spasi berlebih pada sel spreadsheet"
+    },
+    "kunci": "B"
+  },
+  {
+    "id": 22,
+    "pertanyaan": "Seorang analis sistem merancang basis data relasional untuk klinik kesehatan yang terdiri atas dua tabel, yakni tbl_pasien dan tbl_kunjungan. Di klinik tersebut, kebetulan terdapat dua pasien berbeda dengan nama lengkap yang persis sama, yaitu \"Siti Aminah\", sehingga kolom no_rekam_medis ditetapkan sebagai Primary Key pada tbl_pasien dan dijadikan Foreign Key pada tbl_kunjungan. Alasan utama pentingnya tabel basis data memiliki Primary Key dan Foreign Key merujuk kasus tersebut adalah ....",
+    "pilihan": {
+      "A": "Primary Key berfungsi menambah kapasitas ruang penyimpanan server secara otomatis, sedangkan Foreign Key berfungsi mengubah seluruh tipe data string menjadi numerik",
+      "B": "Primary Key dipakai untuk menghapus struktur tabel basis data secara permanen, sedangkan Foreign Key dipakai untuk mengurutkan huruf kapital pada awal kata",
+      "C": "Primary Key menjamin setiap baris data memiliki pengenal unik agar tidak tertukar, sedangkan Foreign Key menghubungkan relasi antartabel agar data kunjungan tetap valid dan konsisten",
+      "D": "Primary Key mewajibkan seluruh kolom dalam satu tabel memuat nilai yang sama persis, sedangkan Foreign Key memutus hubungan antartabel agar basis data berjalan offline",
+      "E": "Primary Key berfungsi mengatur pembagian IP otomatis pada jaringan lokal, sedangkan Foreign Key berfungsi membuat kata sandi untuk masuk ke sistem operasi server"
+    },
+    "kunci": "C"
+  },
+  {
+    "id": 23,
+    "pertanyaan": "Dalam latihan SQL di laboratorium komputer, seorang mahasiswa diminta menginput tiga rekaman data mata kuliah baru sekaligus ke dalam tabel tbl_matkul yang memuat kolom (kode_mk, nama_mk, sks). Dosen menganjurkan penggunaan teknik multiple insert dibandingkan single insert supaya penulisan sintaks kueri lebih ringkas dan efisien. Perbedaan utama mekanisme kerja dan penulisan sintaks antara single insert dan multiple insert pada SQL berdasarkan kasus tersebut adalah ....",
+    "pilihan": {
+      "A": "pada single insert seluruh data ditulis dalam satu tanda kurung tanpa pemisah koma, sedangkan pada multiple insert tiap baris data wajib diawali perintah CREATE TABLE berulang kali",
+      "B": "pada single insert satu perintah INSERT INTO hanya menyisipkan satu baris data, sedangkan pada multiple insert satu perintah INSERT INTO dapat menyisipkan banyak baris data sekaligus dipisahkan tanda koma (,)",
+      "C": "pada single insert data langsung tersimpan permanen ke tabel tanpa eksekusi kueri, sedangkan pada multiple insert data hanya muncul sementara tanpa mengubah isi tabel",
+      "D": "pada single insert kolom tabel wajib diisi tipe data bilangan bulat saja, sedangkan pada multiple insert seluruh kolom tabel hanya bisa diisi tipe data teks panjang",
+      "E": "pada single insert kueri dipakai untuk memperbarui isi tabel yang sudah ada, sedangkan pada multiple insert kueri dipakai untuk menghapus seluruh rekaman data di dalam tabel"
+    },
+    "kunci": "B"
+  },
+  {
+    "id": 24,
+    "pertanyaan": "Seorang pengelola basis data kepegawaian bermaksud menghapus satu baris data pegawai yang keliru diinput pada tabel tbl_pegawai dengan kriteria nip = '19980412'. Akan tetapi, karena kurang teliti saat mengetik kueri SQL, ia mengeksekusi perintah DELETE FROM tbl_pegawai; tanpa menuliskan klausa WHERE. Analisis dampak eksekusi paling akurat yang membedakan perintah tersebut dibandingkan jika klausa WHERE disertakan adalah ....",
+    "pilihan": {
+      "A": "perintah tanpa klausa WHERE otomatis ditolak sistem dengan pesan galat sintaks karena WHERE wajib ada pada kueri DELETE, sedangkan perintah dengan WHERE menghapus seluruh isi tabel",
+      "B": "perintah tanpa klausa WHERE menghapus seluruh struktur kolom beserta objek tabel tbl_pegawai dari database seperti perintah DROP TABLE, sedangkan perintah dengan WHERE hanya mengosongkan sel",
+      "C": "perintah tanpa klausa WHERE hanya menyembunyikan seluruh baris data dari tampilan kueri SELECT tanpa menghapusnya di disk, sedangkan perintah dengan WHERE menghapus Primary Key tabel",
+      "D": "perintah tanpa klausa WHERE menghapus seluruh baris data (record) di dalam tabel tbl_pegawai dengan tetap mempertahankan struktur tabelnya, sedangkan perintah dengan WHERE hanya menghapus baris spesifik sesuai kriteria",
+      "E": "perintah tanpa klausa WHERE menghapus seluruh data pada semua tabel yang ada di server basis data secara serentak, sedangkan perintah dengan WHERE hanya menghapus baris pertama pada tabel"
+    },
+    "kunci": "D"
+  },
+  {
+    "id": 25,
+    "pertanyaan": "Seorang admin sistem akademik bermaksud merevisi skor akhir seorang peserta didik yang salah ketik pada tabel tbl_skor_ujian menjadi 90. Namun, karena tergesa-gesa saat menjalankan skrip SQL, ia mengeksekusi kueri UPDATE tbl_skor_ujian SET skor_akhir = 90; tanpa menyertakan klausa WHERE. Analisis teknis yang paling akurat mengenai dampak eksekusi kueri tersebut dibandingkan apabila klausa WHERE disertakan adalah ....",
+    "pilihan": {
+      "A": "mesin basis data otomatis menolak eksekusi kueri dengan galat sintaks karena standar perintah UPDATE mewajibkan klausa WHERE demi menjaga keutuhan data tabel",
+      "B": "kueri tetap dijalankan tanpa galat sintaks dan menimpa seluruh isi kolom skor_akhir pada setiap baris tabel menjadi 90, sedangkan klausa WHERE membatasi pembaruan hanya pada baris yang memenuhi syarat kondisi",
+      "C": "kueri hanya memperbarui satu baris data paling awal (first record) sebagai fitur pengaman bawaan SQL, sedangkan penyertaan klausa WHERE memungkinkan pembaruan banyak baris sekaligus",
+      "D": "kueri mengubah nilai bawaan (default value) pada struktur definisi kolom skor_akhir untuk pengisian data berikutnya tanpa mengubah data lama, sedangkan klausa WHERE mengubah data lama",
+      "E": "kueri menghapus seluruh baris data yang bernilai selain 90 layaknya perintah DELETE, sedangkan penyertaan klausa WHERE mempertahankan seluruh baris sambil menambahkan kolom baru"
+    },
+    "kunci": "B"
+  },
+  {
+    "id": 26,
+    "pertanyaan": "Manajer penjualan ingin menampilkan 3 sales dengan omzet tertinggi dari tabel tbl_penjualan yang memuat 40 baris data capaian sales secara acak. Seorang staf IT diminta menulis kueri SQL untuk kebutuhan tersebut dan mengeksekusi perintah: SELECT nama_sales, omzet FROM tbl_penjualan ORDER BY omzet ASC LIMIT 3; Namun, hasil yang muncul justru menampilkan 3 sales dengan omzet terendah. Koreksi kueri beserta fungsi klausa ORDER BY dan LIMIT yang paling tepat adalah ....",
+    "pilihan": {
+      "A": "mengubah ASC menjadi DESC menjadi SELECT nama_sales, omzet FROM tbl_penjualan ORDER BY omzet DESC LIMIT 3;, karena ORDER BY ... DESC mengurutkan data dari nilai terbesar ke terkecil dan LIMIT 3 membatasi tampilan hanya 3 baris teratas",
+      "B": "memindahkan LIMIT 3 ke awal kueri menjadi SELECT LIMIT 3 nama_sales, omzet FROM tbl_penjualan ORDER BY omzet DESC;, karena sistem wajib memotong jumlah baris terlebih dahulu sebelum pengurutan dilakukan",
+      "C": "menghapus klausa ORDER BY menjadi SELECT nama_sales, omzet FROM tbl_penjualan LIMIT 3;, karena klausa LIMIT 3 secara otomatis mencari dan menyaring tiga angka terbesar dari seluruh kolom omzet",
+      "D": "mengganti LIMIT 3 menjadi WHERE omzet = 3 agar menjadi SELECT nama_sales, omzet FROM tbl_penjualan ORDER BY omzet DESC WHERE omzet = 3;, karena LIMIT berfungsi menghapus tiga baris terbawah pada tabel",
+      "E": "menukar posisi klausa menjadi SELECT nama_sales, omzet FROM tbl_penjualan LIMIT 3 ORDER BY omzet ASC;, karena aturan sintaks standar SQL mewajibkan pembatasan jumlah baris ditulis sebelum pengurutan data"
+    },
+    "kunci": "A"
+  },
+  {
+    "id": 27,
+    "pertanyaan": "Dalam pengolahan data kepegawaian memakai SQL, seorang manajer HRD hendak menampilkan daftar karyawan dari tabel tbl_karyawan yang berasal dari divisi 'IT' sekaligus memiliki masa kerja di atas 5 tahun (masa_kerja > 5). Akan tetapi, stafnya menuliskan kueri SELECT * FROM tbl_karyawan WHERE divisi = 'IT' OR masa_kerja > 5;, sehingga karyawan divisi lain yang masa kerjanya di atas 5 tahun maupun karyawan divisi 'IT' yang baru bekerja 1 tahun ikut muncul. Perbedaan fungsi utama operator logika AND dan OR dalam menyusun kondisi klausa WHERE tersebut adalah ....",
+    "pilihan": {
+      "A": "operator AND hanya menampilkan baris data apabila semua kondisi yang digabungkan bernilai benar, sedangkan operator OR menampilkan baris data apabila minimal salah satu kondisi bernilai benar",
+      "B": "operator AND dipakai khusus untuk menyaring kolom bertipe data teks, sedangkan operator OR hanya dapat dipakai untuk membandingkan kolom bertipe data bilangan bulat",
+      "C": "operator AND berfungsi mengurutkan hasil pencarian data berdasarkan abjad, sedangkan operator OR berfungsi membatasi jumlah baris data yang ditampilkan di layar",
+      "D": "operator AND berfungsi menghapus baris data yang tidak memenuhi kriteria kondisi, sedangkan operator OR berfungsi memperbarui isi data yang sudah tersimpan di dalam tabel",
+      "E": "operator AND menampilkan data apabila seluruh syarat kondisi bernilai salah, sedangkan operator OR mewajibkan setiap baris data memiliki nilai yang sama pada semua kolom"
+    },
+    "kunci": "A"
+  },
+  {
+    "id": 28,
+    "pertanyaan": "Seorang pengelola database toko online mengeksekusi perintah SQL DELETE FROM Merk WHERE id_merk = 'M01';, namun sistem basis data menolak perintah tersebut dengan pesan error Cannot delete or update a parent row: a foreign key constraint fails. Analisis penyebab teknis terjadinya penolakan tersebut adalah ....",
+    "pilihan": {
+      "A": "atribut id_merk pada tabel induk memiliki tipe data string sehingga tidak bisa dihapus memakai perintah DML standar",
+      "B": "masih terdapat satu atau lebih rekaman produk di tabel anak Produk yang mereferensikan nilai 'M01' pada kolom Foreign Key-nya",
+      "C": "tabel induk Merk hanya boleh dimodifikasi apabila seluruh data pada tabel Transaksi telah dikosongkan terlebih dahulu",
+      "D": "panjang karakter pada kode merk melampaui batas kapasitas penyimpanan yang diizinkan oleh aturan referential integrity",
+      "E": "kunci utama pada tabel induk belum direlasikan dengan Foreign Key yang berada di dalam tabel induk itu sendiri"
+    },
+    "kunci": "B"
+  },
+  {
+    "id": 29,
+    "pertanyaan": "Ketika merancang struktur tabel Registrasi_Seminar menggunakan perintah DDL SQL, seorang pengembang mendefinisikan empat atribut: id_registrasi (nomor urut bilangan bulat), nama_lengkap (teks karakter maksimal 60 huruf), tgl_daftar (tanggal kalender), dan status_hadir (nilai logika benar atau salah). Empat kategori kelompok tipe data dasar SQL yang dipakai untuk menampung atribut-atribut tersebut secara berurutan adalah ....",
+    "pilihan": {
+      "A": "blob, array, timestamp, dan currency",
+      "B": "floating point, enum, interval, dan binary",
+      "C": "currency, character, year, dan auto_increment",
+      "D": "decimal, text, time, dan bitmask",
+      "E": "numeric, character/string, date/time, dan boolean"
+    },
+    "kunci": "E"
+  },
+  {
+    "id": 30,
+    "pertanyaan": "Pada perancangan tabel Karyawan di basis data SQL, kolom kode_cabang memiliki panjang karakter yang selalu seragam sebanyak 5 karakter (misalnya 'JKT01', 'BDG02'), sedangkan kolom catatan_keahlian mempunyai panjang karakter yang sangat beragam antara 10 hingga 150 karakter. Pertimbangan efisiensi ruang penyimpanan yang melandasi pemilihan tipe data CHAR(5) untuk kode_cabang dan VARCHAR(150) untuk catatan_keahlian adalah ....",
+    "pilihan": {
+      "A": "CHAR(5) hanya sanggup menyimpan karakter berupa angka saja, sedangkan VARCHAR(150) sanggup menyimpan gabungan huruf dan angka",
+      "B": "CHAR(5) secara otomatis mengubah seluruh huruf menjadi kapital, sedangkan VARCHAR(150) mempertahankan format huruf kecil",
+      "C": "CHAR(5) mengalokasikan ruang penyimpanan tetap sepanjang 5 karakter tanpa overhead panjang data, sedangkan VARCHAR(150) menyesuaikan alokasi penyimpanan sesuai panjang teks aktual",
+      "D": "CHAR(5) tidak dapat dijadikan atribut kunci indeks, sedangkan VARCHAR(150) wajib ditetapkan sebagai Primary Key",
+      "E": "CHAR(5) menyimpan data di memori sementara RAM, sedangkan VARCHAR(150) menyimpan data secara permanen di penyimpanan awan"
+    },
+    "kunci": "C"
+  },
+  {
+    "id": 31,
+    "pertanyaan": "Tim pengembang aplikasi inventaris gudang menyusun struktur tabel SQL Barang_Gudang dengan spesifikasi empat kolom berikut: 1. kode_rak: kode alfanumerik tepat 6 karakter (contoh 'RAK001'), 2. jumlah_dus: banyaknya stok barang berupa bilangan bulat, 3. berat_bersih: nilai satuan berat dengan dua angka di belakang koma (contoh 12500.50), 4. tgl_kadaluarsa: tanggal batas kedaluwarsa barang. Susunan tipe data SQL yang paling akurat dan efisien untuk keempat kolom tersebut secara berurutan adalah ....",
+    "pilihan": {
+      "A": "CHAR(6), INT, DECIMAL(10,2), dan DATE",
+      "B": "VARCHAR(10), CHAR(50), INT, dan BOOLEAN",
+      "C": "BOOLEAN, TEXT, FLOAT, dan VARCHAR(5)",
+      "D": "DATE, INT, CHAR(15), dan DECIMAL(5,2)",
+      "E": "FLOAT, BOOLEAN, VARCHAR(20), dan INT"
+    },
+    "kunci": "A"
+  },
+  {
+    "id": 32,
+    "pertanyaan": "Dalam pengolahan data transaksi menggunakan SQL, seorang analis mengelola tabel tbl_order yang memiliki kolom nama_produk, harga_unit, dan qty. Pimpinan meminta laporan daftar nama produk beserta subtotal tiap transaksi (hasil perkalian kolom harga_unit dengan qty) dengan tajuk kolom baru bernama subtotal_belanja agar laporan ringkas dibaca. Analis tersebut menjalankan kueri berikut: SELECT nama_produk, harga_unit * qty AS subtotal_belanja FROM tbl_order; Peran utama penulisan operasi aritmetika (harga_unit * qty) dan kata kunci AS pada kueri SELECT tersebut adalah ....",
+    "pilihan": {
+      "A": "mengubah struktur tabel asli secara permanen dengan menghapus kolom harga_unit dan qty, sedangkan kata kunci AS berfungsi mengurutkan hasil perkalian dari terbesar ke terkecil",
+      "B": "menghitung nilai perkalian antar-kolom secara langsung saat data ditampilkan tanpa mengubah tabel asli, sedangkan kata kunci AS memberikan nama samaran (alias) subtotal_belanja pada kolom hasil perhitungan",
+      "C": "membentuk tabel baru di dalam basis data secara otomatis untuk menampung angka hasil perkalian, sedangkan kata kunci AS berfungsi menyaring baris data yang jumlah pembeliannya lebih dari satu",
+      "D": "menyatukan dua kolom bertipe teks menjadi satu kalimat panjang, sedangkan kata kunci AS berfungsi membatasi tampilan hasil pencarian hanya pada baris teratas",
+      "E": "mengubah tipe data seluruh kolom di dalam tabel menjadi bilangan desimal secara permanen, sedangkan kata kunci AS berfungsi mengatur hak akses pengguna pada server basis data"
+    },
+    "kunci": "B"
+  },
+  {
+    "id": 33,
+    "pertanyaan": "Admin sistem informasi inventaris kantor mengelola daftar aset menggunakan aplikasi berbasis SQL. Hari ini ia harus menyelesaikan empat tugas secara berurutan: (1) menginput kedatangan 10 unit monitor baru, (2) merevisi kesalahan penulisan tahun pengadaan pada satu unit proyektor lama, (3) menghapus data printer rusak berat yang telah dihapusbukukan, serta (4) menampilkan daftar seluruh aset keluaran tahun 2025. Urutan perintah Data Manipulation Language (DML) SQL yang sesuai untuk keempat tugas tersebut adalah ....",
+    "pilihan": {
+      "A": "INSERT, UPDATE, DELETE, dan SELECT",
+      "B": "SELECT, INSERT, DROP, dan ALTER",
+      "C": "CREATE, MODIFY, REMOVE, dan SHOW",
+      "D": "ADD, CHANGE, TRUNCATE, dan PRINT",
+      "E": "UPDATE, DELETE, INSERT, dan FETCH"
+    },
+    "kunci": "A"
+  },
+  {
+    "id": 34,
+    "pertanyaan": "Seorang peserta pelatihan SQL menuliskan empat baris kueri DML berikut untuk mengelola data pada tabel Member (id_member, nama, saldo_poin): (1) INSERT INTO Member (id_member, nama, saldo_poin) VALUES ('M05', 'Raka', 100); (2) UPDATE Member SET saldo_poin = 150 WHERE id_member = 'M05'; (3) DELETE FROM Member VALUES id_member = 'M05'; (4) SELECT nama, saldo_poin FROM Member WHERE saldo_poin >= 100; Pernyataan kueri SQL yang mengandung kesalahan penulisan sintaks sehingga akan ditolak oleh sistem basis data adalah ....",
+    "pilihan": {
+      "A": "pernyataan nomor (1), karena nilai angka 100 wajib diapit memakai tanda kutip tunggal",
+      "B": "pernyataan nomor (2), karena perintah pembaruan data tidak diizinkan menggunakan klausa WHERE",
+      "C": "pernyataan nomor (3), karena perintah penghapusan rekaman seharusnya menggunakan klausa kondisi WHERE, bukan kata kunci VALUES",
+      "D": "pernyataan nomor (4), karena operator perbandingan >= hanya berlaku untuk tipe data karakter atau teks",
+      "E": "pernyataan nomor (1) dan (4), karena nama tabel wajib ditulis menggunakan huruf kapital seluruhnya"
+    },
+    "kunci": "C"
+  },
+  {
+    "id": 35,
+    "pertanyaan": "Admin koperasi karyawan hendak menambahkan catatan simpanan wajib baru ke dalam tabel SQL Simpanan_Wajib (nik, jumlah, catatan) untuk anggota bernomor induk '25104', jumlah 20000, dan catatan 'Simpanan Bulan November'. Kueri DML SQL yang paling akurat dijalankan guna menyisipkan rekaman tersebut adalah ....",
+    "pilihan": {
+      "A": "SELECT INTO Simpanan_Wajib (nik, jumlah, catatan) VALUES ('25104', 20000, 'Simpanan Bulan November');",
+      "B": "UPDATE Simpanan_Wajib ADD ('25104', 20000, 'Simpanan Bulan November');",
+      "C": "INSERT INTO Simpanan_Wajib (nik, jumlah, catatan) VALUES ('25104', 20000, 'Simpanan Bulan November');",
+      "D": "ADD RECORD TO Simpanan_Wajib VALUES ('25104', 20000, 'Simpanan Bulan November');",
+      "E": "INSERT VALUES ('25104', 20000, 'Simpanan Bulan November') INTO TABLE Simpanan_Wajib;"
+    },
+    "kunci": "C"
+  },
+  {
+    "id": 36,
+    "pertanyaan": "Ketika bertugas mengubah alamat domisili satu orang nasabah bernama \"Nadia\" pada tabel SQL Profil_Nasabah yang memuat 1.500 baris rekaman, seorang staf secara tidak sengaja menekan tombol Run saat baru mengetikkan kueri UPDATE Profil_Nasabah SET alamat = 'Jl. Asia Afrika No. 10'; sebelum sempat menambahkan klausa WHERE. Konsekuensi langsung yang terjadi pada tabel basis data tersebut adalah ....",
+    "pilihan": {
+      "A": "seluruh 1.500 rekaman nasabah di dalam tabel Profil_Nasabah akan berubah alamatnya menjadi 'Jl. Asia Afrika No. 10' secara serentak",
+      "B": "sistem basis data akan menolak perintah tersebut secara otomatis karena kueri pembaruan wajib memiliki klausa ORDER BY",
+      "C": "hanya baris rekaman paling atas atau yang pertama kali diinput ke dalam tabel Profil_Nasabah yang akan diperbarui",
+      "D": "struktur tabel Profil_Nasabah beserta seluruh definisi kolom dan tipe datanya akan terhapus permanen dari basis data",
+      "E": "sistem hanya akan memperbarui baris yang memiliki nilai kosong (NULL) pada kolom alamat domisili nasabah saja"
+    },
+    "kunci": "A"
+  },
+  {
+    "id": 37,
+    "pertanyaan": "Dalam latihan SQL, seorang mahasiswa mempelajari berbagai operator perbandingan (=, != atau <>, >, <, >=, dan <=) guna menyaring baris data pada klausa WHERE. Dosen meminta mahasiswa menampilkan daftar peserta dari tabel tbl_skor yang meraih skor pada rentang 75 sampai dengan 90 (angka batas 75 dan 90 ikut masuk hitungan). Mahasiswa tersebut menuliskan kueri SELECT * FROM tbl_skor WHERE skor > 75 AND skor < 90;, sehingga peserta dengan skor pas 75 dan 90 justru tidak tampil. Analisis paling tepat mengenai fungsi operator perbandingan SQL untuk menyaring rentang nilai berdasarkan kasus tersebut adalah ....",
+    "pilihan": {
+      "A": "operator > dan < hanya menyaring nilai di antara batas tanpa menyertakan angka batasnya, sehingga untuk mencari nilai rentang yang mencakup batas awal dan akhir harus menggunakan operator >= dan <= (atau BETWEEN 75 AND 90)",
+      "B": "operator = dan != berfungsi menghitung rata-rata angka di dalam tabel, sedangkan operator > dan < berfungsi mengurutkan data teks berdasarkan abjad dari awal sampai akhir",
+      "C": "operator <= dan >= hanya bisa dipakai pada kolom bertipe data teks (VARCHAR), sedangkan untuk menyaring rentang nilai angka wajib memakai simbol ketidaksamaan <>",
+      "D": "operator > dan < secara otomatis menghapus baris data yang berada di luar rentang nilai tersebut dari tabel asli, sedangkan operator = berfungsi memulihkan seluruh data yang terhapus",
+      "E": "seluruh operator perbandingan pada SQL (=, !=, >, <, >=, <=) hanya boleh ditulis di dalam perintah CREATE TABLE dan tidak dapat digabungkan memakai kata kunci AND pada klausa WHERE"
+    },
+    "kunci": "A"
+  },
+  {
+    "id": 38,
+    "pertanyaan": "Cermati cuplikan empat baris data pada tabel SQL tbl_seleksi berikut: S01 | Alya | skor_tpa: 85 | skor_wawancara: 80; S02 | Bagas | skor_tpa: 90 | skor_wawancara: 75; S03 | Citra | skor_tpa: 78 | skor_wawancara: 88; S04 | Dani | skor_tpa: 82 | skor_wawancara: 85. Untuk menetapkan peserta yang lulus seleksi tanpa tes ulang, panitia menjalankan kueri SELECT nama FROM tbl_seleksi WHERE skor_tpa >= 80 AND skor_wawancara >= 80;. Berdasarkan prinsip kerja operator logika AND, nama peserta yang akan muncul sebagai keluaran kueri tersebut adalah ....",
+    "pilihan": {
+      "A": "Bagas dan Citra",
+      "B": "Alya dan Dani",
+      "C": "Alya, Bagas, dan Dani",
+      "D": "Dani saja",
+      "E": "Alya, Bagas, Citra, dan Dani"
+    },
+    "kunci": "B"
+  },
+  {
+    "id": 39,
+    "pertanyaan": "Pengelola toko elektronik ingin menjalankan kueri SQL pada tabel Detail_Order (id_order, harga_satuan, jumlah_beli, diskon_persen) untuk menampilkan transaksi yang memenuhi syarat berikut: total belanja kotor (hasil perkalian harga satuan dengan jumlah beli) sekurang-kurangnya sebesar Rp150.000 dan tidak memperoleh potongan diskon (0), atau jumlah unit yang dibeli lebih dari 5 buah. Penulisan ekspresi kondisi pada klausa WHERE yang paling tepat adalah ....",
+    "pilihan": {
+      "A": "WHERE (harga_satuan + jumlah_beli >= 150000 OR diskon_persen = 0) AND jumlah_beli >= 5",
+      "B": "WHERE harga_satuan * jumlah_beli > 150000 AND (diskon_persen <> 0 OR jumlah_beli < 5)",
+      "C": "WHERE (harga_satuan / jumlah_beli <= 150000 AND diskon_persen = 0) OR jumlah_beli = 5",
+      "D": "WHERE harga_satuan * jumlah_beli >= 150000 OR (diskon_persen = 0 AND jumlah_beli > 5)",
+      "E": "WHERE (harga_satuan * jumlah_beli >= 150000 AND diskon_persen = 0) OR jumlah_beli > 5"
+    },
+    "kunci": "E"
+  },
+  {
+    "id": 40,
+    "pertanyaan": "Dalam penyusunan kueri SQL, seorang pengembang menulis kondisi penyaringan data pada klausa WHERE tanpa tanda kurung yang menggabungkan operator logika AND dan OR sekaligus, seperti WHERE divisi = 'IT' OR nilai >= 85 AND status = 'Tuntas'. Perbedaan fungsi antara operator AND dan OR serta aturan urutan prioritas eksekusi yang benar ketika keduanya muncul bersamaan adalah ....",
+    "pilihan": {
+      "A": "operator AND bernilai benar jika semua kondisi terpenuhi dan OR bernilai benar jika minimal salah satu kondisi terpenuhi, dengan urutan prioritas AND diproses terlebih dahulu sebelum OR",
+      "B": "operator AND bernilai benar jika salah satu kondisi terpenuhi dan OR bernilai benar jika semua kondisi terpenuhi, dengan urutan prioritas OR diproses terlebih dahulu sebelum AND",
+      "C": "operator AND bernilai benar jika semua kondisi terpenuhi dan OR bernilai benar jika minimal salah satu kondisi terpenuhi, dengan urutan prioritas OR selalu diproses terlebih dahulu sebelum AND",
+      "D": "operator AND dan OR keduanya hanya bernilai benar apabila semua kondisi terpenuhi, dengan urutan prioritas pengerjaan selalu dibaca dari kanan ke kiri",
+      "E": "operator AND khusus dipakai untuk membandingkan data teks sedangkan OR khusus untuk data angka, sehingga keduanya tidak bisa diproses dalam satu baris kondisi tanpa tanda kurung"
+    },
+    "kunci": "A"
+  }
+]

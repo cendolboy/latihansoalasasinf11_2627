@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Computer Based Test (CBT) - Ujian Daring</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col select-none antialiased">
+
+  <!-- Banner Peringatan Keamanan -->
+  <div id="security-banner" class="hidden sticky top-0 z-50 bg-red-50 border-b-2 border-red-600 text-red-700 px-4 py-2.5 text-center text-sm shadow-sm">
+    ⚠️ <strong>Peringatan Keamanan:</strong> Aktivitas mencurigakan terdeteksi (<span id="violation-count">0</span>x). Tindakan ini dicatat dalam log ujian!
+  </div>
+
+  <!-- Header Utama -->
+  <header class="bg-blue-600 text-white shadow-md">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-xl font-bold tracking-tight">Sistem Ujian CBT</h1>
+        <p class="text-xs text-blue-100">Latihan Soal Persiapan ASAS</p>
+      </div>
+      <div id="header-participant" class="hidden bg-blue-700/80 px-3.5 py-1.5 rounded-lg text-sm font-medium">
+        Peserta: <span id="active-student-name">-</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Kontainer Utama -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- 1. Layar Awal / Instruksi -->
+    <section id="start-screen" class="max-w-xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+      <div class="mb-6">
+        <span class="inline-block bg-blue-50 text-blue-600 text-xs font-semibold px-3 py-1 rounded-full mb-2">
+          Petunjuk Pengerjaan
+        </span>
+        <h2 class="text-2xl font-bold text-slate-900">Selamat Datang di Ujian CBT</h2>
+      </div>
+
+      <ul class="space-y-2.5 text-sm text-slate-600 list-disc list-inside mb-6 bg-slate-50 p-4 rounded-xl border border-slate-100">
+        <li>Soal dimuat otomatis dan jawaban Anda tersimpan sementara di perangkat.</li>
+        <li>Ujian ini <strong>tidak memiliki batas waktu</strong>; kerjakan dengan teliti.</li>
+        <li>Gunakan tombol navigasi atau panel nomor di samping untuk berpindah soal.</li>
+        <li><strong>Keamanan:</strong> Klik kanan, blok teks, salin/tempel, serta akses Developer Tools dinonaktifkan selama ujian.</li>
+      </ul>
+
+      <div class="mb-6">
+        <label for="student-name" class="block text-sm font-semibold text-slate-700 mb-2">
+          Nama Lengkap Peserta
+        </label>
+        <input
+          type="text"
+          id="student-name"
+          placeholder="Masukkan nama lengkap Anda..."
+          autocomplete="off"
+          class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 select-text"
+        />
+      </div>
+
+      <button
+        id="btn-start"
+        class="w-full bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold py-3 px-5 rounded-xl transition shadow-sm cursor-pointer"
+      >
+        Mulai Ujian Sekarang
+      </button>
+    </section>
+
+    <!-- 2. Layar Ujian Utama -->
+    <section id="exam-screen" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Kolom Kiri (8 kolom di desktop): Area Pertanyaan -->
+      <div class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+          <span id="question-number-badge" class="bg-blue-600 text-white text-xs sm:text-sm font-semibold px-3.5 py-1 rounded-full">
+            Soal No. 1
+          </span>
+          <span class="text-xs font-medium text-emerald-600 flex items-center gap-1">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
+            Tersimpan otomatis
+          </span>
+        </div>
+
+        <p id="question-text" class="text-base sm:text-lg font-medium text-slate-800 leading-relaxed mb-6">
+          Memuat soal...
+        </p>
+
+        <!-- Container Pilihan Jawaban -->
+        <div id="options-container" class="space-y-3 mb-8">
+          <!-- Dirender dinamis oleh JavaScript -->
+        </div>
+
+        <!-- Tombol Navigasi Bawah -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
+          <button
+            id="btn-prev"
+            class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl font-semibold text-sm bg-slate-200 hover:bg-slate-300 text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
+          >
+            ← Sebelumnya
+          </button>
+
+          <button
+            id="btn-next"
+            class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl font-semibold text-sm bg-blue-600 hover:bg-blue-700 text-white transition cursor-pointer"
+          >
+            Selanjutnya →
+          </button>
+
+          <button
+            id="btn-finish"
+            class="hidden flex-1 sm:flex-none px-5 py-2.5 rounded-xl font-semibold text-sm bg-emerald-600 hover:bg-emerald-700 text-white transition cursor-pointer"
+          >
+            Selesai & Kumpulkan
+          </button>
+        </div>
+      </div>
+
+      <!-- Kolom Kanan (4 kolom di desktop): Panel Navigasi Nomor -->
+      <aside class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-bold text-slate-800 text-base">Navigasi Soal</h3>
+          <span id="answered-progress" class="text-xs font-semibold text-slate-500">0/0 Dijawab</span>
+        </div>
+
+        <!-- Grid Nomor Soal -->
+        <div id="question-grid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-2 mb-5">
+          <!-- Dirender dinamis oleh JavaScript -->
+        </div>
+
+        <!-- Keterangan Warna -->
+        <div class="space-y-2 text-xs text-slate-600 border-t border-slate-100 pt-4 mb-5">
+          <div class="flex items-center gap-2">
+            <span class="w-3.5 h-3.5 rounded border-2 border-blue-600 inline-block"></span>
+            <span>Soal Aktif</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-3.5 h-3.5 rounded bg-emerald-600 inline-block"></span>
+            <span>Sudah Dijawab</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-3.5 h-3.5 rounded bg-white border border-slate-300 inline-block"></span>
+            <span>Belum Dijawab</span>
+          </div>
+        </div>
+
+        <button
+          id="btn-submit-sidebar"
+          class="w-full py-2.5 px-4 rounded-xl font-semibold text-sm bg-red-600 hover:bg-red-700 text-white transition cursor-pointer"
+        >
+          Kumpulkan Ujian
+        </button>
+      </aside>
+    </section>
+
+    <!-- 3. Layar Hasil & Ringkasan -->
+    <section id="result-screen" class="hidden max-w-4xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+      <div class="border-b border-slate-100 pb-5 mb-6">
+        <h2 class="text-2xl font-bold text-slate-900">Hasil Evaluasi Ujian</h2>
+        <p class="text-sm text-slate-600 mt-1">
+          Nama Peserta: <strong id="result-name" class="text-slate-900">-</strong>
+        </p>
+      </div>
+
+      <!-- Ringkasan Skor -->
+      <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center gap-6 mb-8">
+        <div class="w-28 h-28 rounded-full bg-blue-600 text-white flex flex-col items-center justify-center shrink-0 shadow-md">
+          <span id="final-score" class="text-3xl font-extrabold leading-none">0</span>
+          <span class="text-xs text-blue-100 mt-1">Skor Akhir</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 w-full text-center sm:text-left">
+          <div class="bg-white p-3.5 rounded-xl border border-slate-200/70">
+            <span class="block text-xs text-slate-500">Total Soal</span>
+            <strong id="stat-total" class="text-lg font-bold text-slate-800">0</strong>
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border border-slate-200/70">
+            <span class="block text-xs text-slate-500">Benar</span>
+            <strong id="stat-correct" class="text-lg font-bold text-emerald-600">0</strong>
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border border-slate-200/70">
+            <span class="block text-xs text-slate-500">Salah</span>
+            <strong id="stat-wrong" class="text-lg font-bold text-red-600">0</strong>
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border border-slate-200/70">
+            <span class="block text-xs text-slate-500">Pelanggaran</span>
+            <strong id="stat-violations" class="text-lg font-bold text-amber-600">0x</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pembahasan / Ringkasan Jawaban -->
+      <h3 class="text-lg font-bold text-slate-900 mb-4">Ringkasan Jawaban</h3>
+      <div id="review-container" class="space-y-3.5 mb-8">
+        <!-- Dirender dinamis oleh JavaScript -->
+      </div>
+
+      <button
+        id="btn-restart"
+        class="w-full sm:w-auto px-6 py-3 rounded-xl font-semibold text-sm bg-blue-600 hover:bg-blue-700 text-white transition cursor-pointer"
+      >
+        Ulangi Ujian
+      </button>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
